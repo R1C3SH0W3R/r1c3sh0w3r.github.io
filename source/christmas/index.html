@@ -22,15 +22,15 @@
 body{overflow:hidden;background:#07172e;color:var(--ivory);margin:0;font:15px/1.7 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 main,#scene{display:block;position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
 #scene{touch-action:none;cursor:pointer;outline-offset:-4px}
-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:.08em;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+button,#land{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:.08em;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s}
 a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid #ffe199;outline-offset:3px}
-button:active{transform:scale(.95)}
+button:active,#land:active{transform:scale(.95)}
 svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 header,footer{position:absolute;display:flex;align-items:center;left:var(--pad);right:var(--pad);pointer-events:none}
 header{top:var(--top);justify-content:space-between}
 footer{bottom:var(--bottom);justify-content:center;height:52px}
-header button,header a,footer button{pointer-events:auto}
+header button,header a,footer button,footer a{pointer-events:auto}
 #home{display:inline-flex;align-items:center;justify-content:center;flex:none}
 #light:disabled{opacity:.85;cursor:progress}
 @media (max-width:330px){header .note svg{display:none}}
@@ -38,13 +38,18 @@ header button,header a,footer button{pointer-events:auto}
 .disc,.note{color:#ffedc5;background:#0b20385c;border:1px solid #ffe8ad55;border-radius:30px;min-width:44px;height:44px;backdrop-filter:blur(8px)}
 .note{gap:10px;padding:0 18px;font-family:STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;font-size:17px;letter-spacing:.095em}
 .note svg{width:20px}
-#light{min-width:200px;height:52px;border-radius:40px;padding:0 26px;gap:11px;letter-spacing:.12em;color:#4a2d0f;background:linear-gradient(109deg,#ffda91,#fff2c6 48%,#f5bc64);border:1px solid #ffecb3;box-shadow:0 3px 22px #ffbb4526,0 0 0 4px #0c1d3199,0 0 0 5px #ffda9255;font:600 18px "STKaiti","KaiTi","Songti SC",serif}
-#light svg{width:23px;height:23px}
+#light,#land{min-width:200px;height:52px;border-radius:40px;padding:0 26px;gap:11px;letter-spacing:.12em;color:#4a2d0f;background:linear-gradient(109deg,#ffda91,#fff2c6 48%,#f5bc64);border:1px solid #ffecb3;box-shadow:0 3px 22px #ffbb4526,0 0 0 4px #0c1d3199,0 0 0 5px #ffda9255;font:600 18px "STKaiti","KaiTi","Songti SC",serif;text-decoration:none;white-space:nowrap}
+#light svg,#land svg{width:23px;height:23px}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){#land{animation:arrive .45s ease-out}}
 #tools{position:absolute;right:0}
 #hint{display:flex;align-items:center;gap:13px;color:#ffedc6;font:17px/1.3 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;letter-spacing:.14em;text-shadow:0 2px 6px #001025}
 #hint::before,#hint::after{content:"";display:block;width:46px;height:1px;background:linear-gradient(90deg,transparent,#eeca84)}
 #hint::after{transform:rotate(180deg)}
-@media(hover:hover){.disc:hover,.note:hover{background:#ffdb9130;border-color:#ffe8ad99;color:white;transform:translateY(-1px)}#light:hover{transform:translateY(-2px);box-shadow:0 3px 36px #ffbc485e,0 0 0 4px #0c1d3199,0 0 0 5px #ffda9299}}
+#land:not([hidden]) + #hint{position:absolute;left:0}
+#land:not([hidden]) + #hint::before{display:none}
+@media(max-width:820px){#land:not([hidden]) + #hint{display:none}}
+@media(hover:hover){.disc:hover,.note:hover{background:#ffdb9130;border-color:#ffe8ad99;color:white;transform:translateY(-1px)}#light:hover,#land:hover{transform:translateY(-2px);box-shadow:0 3px 36px #ffbc485e,0 0 0 4px #0c1d3199,0 0 0 5px #ffda9299}}
 #toast{position:absolute;left:50%;bottom:calc(var(--bottom) + 76px);transform:translateX(-50%);padding:7px 20px;background:#081b30ed;border:1px solid #ffedc748;border-radius:25px;max-width:90vw;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
 #toast.active{opacity:1}
 #letter{width:min(422px,90vw);padding:0;border:none;border-radius:6px;background:#fff2d5;box-shadow:0 32px 132px #000a;color:#33322d;max-height:85dvh;overscroll-behavior:contain}
@@ -61,7 +66,12 @@ header button,header a,footer button{pointer-events:auto}
 @media(max-aspect-ratio: 87/100){:root{--pad:18px;--top:max(env(safe-area-inset-top),2.3vh);--bottom:max(env(safe-area-inset-bottom),4.25vh)}.group{gap:9px}.note{font-size:16px;padding:0 14px;gap:7px}.disc,.note{min-width:42px;height:42px}#hint{font-size:16px;letter-spacing:.08em;gap:8px}#hint::before,#hint::after{width:26px}}
 @media(max-width:650px){#tools{position:absolute;right:0;gap:6px}#tools .disc{width:40px;min-width:40px;height:40px}#hint{position:absolute;left:0;letter-spacing:.07em;font-size:15px}#hint::before{display:none}#hint::after{width:20px;max-width:4vw}}
 @media(max-width:360px){.note{padding:0 12px}.group{gap:6px}#hint::after{display:none}.paper{font-size:16px}}
-@media(max-height:590px){:root{--top:max(env(safe-area-inset-top),10px);--bottom:max(env(safe-area-inset-bottom),2vh);--pad:18px}footer,#light{height:40px}#light{min-width:165px;font-size:16px}.disc,.note{min-width:38px;height:38px}.note{font-size:15px}.group{gap:7px}#hint{font-size:15px}}
+@media(max-width:480px){
+ #land{min-width:min(190px,100vw - 144px);padding:0 14px;gap:8px;letter-spacing:.08em;font-size:17px}
+ #land:not([hidden]) ~ #tools{left:0}
+ #replay{margin-left:auto}
+}
+@media(max-height:590px){:root{--top:max(env(safe-area-inset-top),10px);--bottom:max(env(safe-area-inset-bottom),2vh);--pad:18px}footer,#light,#land{height:40px}#light,#land{min-width:165px;font-size:16px}.disc,.note{min-width:38px;height:38px}.note{font-size:15px}.group{gap:7px}#hint{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -80,6 +90,7 @@ header button,header a,footer button{pointer-events:auto}
 </header>
 <footer>
 <button id="light" disabled><svg viewBox="0 0 24 24"><path d="M10.3 3.3c.8 5.1 2.6 7 7.5 8-4.9 1-6.7 2.9-7.5 8-.9-5.1-2.7-7-7.6-8 4.9-1 6.7-2.9 7.6-8Z" fill="currentColor"/><path d="M19 2v5m-2.5-2.5h5M18.5 16v5m-2.5-2.5h5"/></svg><span id="lightText">正在布置圣诞树…</span></button>
+<a id="land" href="./northstar/" title="进入《星夜邮车》" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2" width="15" height="16" rx="4"/><path d="M5 6h14M5 11.5h14M12 6v5.5M8 18l-3.5 4M16 18l3.5 4M6.5 20.5h11"/><circle cx="8.5" cy="14.8" r=".6"/><circle cx="15.5" cy="14.8" r=".6"/></svg>巡视你的land</a>
 <span id="hint" hidden>轻点画面，星星会唱歌</span>
 <div id="tools" class="group" hidden>
 <button id="undo" class="disc" hidden title="撤回一颗星" aria-label="撤回一颗星"><svg viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 0 1 0 12h-2M8 4 3 9l5 5"/></svg></button>
@@ -150,9 +161,13 @@ function opening(){
  if(!audioOn())return;
  [[0,55,.55],[0,74,.87],[1,79,.72],[2,83,.83],[3,86,.74],[5,81,.98],[6,83,.71],[8,52,.61],[8,79,.98],[11,74,.77],[12,76,.85],[13,79,.79],[15,50,.57],[15,81,.9],[17,78,.82],[19,74,.73],[21,43,.49],[21,67,.74],[21.5,71,.69],[22,74,.61],[22.5,79,.94]].forEach(([beat,n,v])=>note(n,beat*.173,v,n<65?3.6:2.4))
 }
+function updateSoundButton(){
+ const s=silent?'开启琴音':'关闭琴音';
+ $('sound').title=s;$('sound').setAttribute('aria-label',s);$('sound').setAttribute('aria-pressed',String(!silent));$('slash').style.display=silent?'':'none'
+}
 $('sound').onclick=()=>{
  silent=!silent;if(silent)hush();else if(audioOn()){note(79,0,.7);note(83,.15,.67)}
- const s=silent?'开启琴音':'关闭琴音';$('sound').title=s;$('sound').setAttribute('aria-label',s);$('sound').setAttribute('aria-pressed',String(!silent));$('slash').style.display=silent?'':'none';toast(silent?'已静音':'琴音已开启')
+ updateSoundButton();toast(silent?'已静音':'琴音已开启')
 };
 $('open').onclick=()=>$('letter').showModal();
 $('close').onclick=$('seal').onclick=()=>$('letter').close();
@@ -194,7 +209,10 @@ const skyDots=Array.from({length:94},()=>({x:rand(),y:rand()*.54,z:rand(),phase:
 const burst=Array.from({length:108},()=>({a:rand()*tau,l:rand()**.5,v:rand(),q:rand()}));
 function layout(w,h){
  const width=1000*w/h,mobile=portraitScreen.matches;
- const scale=mobile?min(.901,width/542):1,ground=mobile?846:854;
+ // Leave space under the presents for the button in short landscape windows.
+ const bottom=(document.querySelector('footer').getBoundingClientRect().top-10)*1000/innerHeight;
+ const scale=mobile?min(.901,width/542):clamp((bottom-205)/(870-205),.8,1);
+ const ground=mobile?846:205+(854-205)*scale;
  const ty=ground-854*scale;
  const compact=!mobile&&innerWidth<790&&innerHeight>460;
  const titleW=mobile?min(399,width*.732):compact?min(340,width*.38):min(414,width*.445);
@@ -332,12 +350,16 @@ function resize(){
 function render(c,l,time,finish=false){
  const elapsed=finish||reduce.matches?8:time-begin;
  const p=live?clamp((elapsed-.21)/3.08):0;
- atmosphere(c,l,time);lights(c,l,p,time,elapsed);flakes(c,l,time);wishes(c,l,time,finish||reduce.matches)
+ atmosphere(c,l,time);lights(c,l,p,time,elapsed);flakes(c,l,time);wishes(c,l,time,finish||reduce.matches);
+ return p
 }
+const land=$('land');
 function draw(){
  if(!ready||!view)return;
  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(baseLayer,0,0);
- ctx.setTransform(scene.height/1000,0,0,scene.height/1000,scene.width/2,0);render(ctx,view,t)
+ ctx.setTransform(scene.height/1000,0,0,scene.height/1000,scene.width/2,0);
+ const stillLighting=render(ctx,view,t)<1;
+ if(land.hidden!==stillLighting)land.hidden=stillLighting
 }
 let frameId=0,last=0;
 function animate(now){
@@ -353,13 +375,29 @@ function schedule(){
  cancelAnimationFrame(frameId);frameId=0;last=0;
  if(!document.hidden&&ready){draw();if(!reduce.matches)frameId=requestAnimationFrame(animate)}
 }
+function showLitControls(){
+ $('light').hidden=true;$('hint').hidden=false;$('tools').hidden=false;
+ $('undo').hidden=!stars.length;
+ scene.setAttribute('aria-label','轻点不同高度添加星星，或按回车键添加。按退格键撤回一颗星。');
+}
 function ignite(){
  if(!ready)return;
  if(live)hush();
- live=true;begin=t;opening();
- $('light').hidden=true;$('hint').hidden=false;$('tools').hidden=false;
- scene.setAttribute('aria-label','轻点不同高度添加星星，或按回车键添加。按退格键撤回一颗星。');
+ live=true;begin=reduce.matches?t-8:t;opening();
+ showLitControls();
  draw()
+}
+// Only this history entry remembers the tree when returning from the train.
+land.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||land.hidden)return;
+ try{history.replaceState({...history.state,christmas:{t,stars,silent}},'')}
+ catch{/* The link still works if the browser disallows history updates. */}
+});
+function restoreTree(){
+ const saved=history.state?.christmas;
+ if(!saved||performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+ t=saved.t;stars=saved.stars;silent=saved.silent;live=true;begin=t-8;
+ updateSoundButton();showLitControls()
 }
 $('light').onclick=()=>{if(!ready){loadCard();return}const focus=document.activeElement===$('light');ignite();if(focus)scene.focus({preventScroll:true})};
 $('replay').onclick=ignite;
@@ -418,7 +456,7 @@ $('save').onclick=async()=>{
 };
 window.addEventListener('pagehide',hush);
 window.addEventListener('resize',resize);document.addEventListener('visibilitychange',schedule);
-reduce.addEventListener('change',schedule);
+reduce.addEventListener('change',()=>{if(live&&reduce.matches)begin=t-8;schedule()});
 async function updateBackdrop(){
  const name=backdropName();
  if(!ready||village.getAttribute('src')===name)return;
@@ -432,7 +470,7 @@ async function loadCard(){
  $('light').disabled=true;$('lightText').textContent='正在布置圣诞树…';
  try{
   [village,pine,scriptTitle]=await Promise.all([backdropName(),'pine.webp','title.png'].map(readImage));
-  ready=true;resize();schedule();updateBackdrop();
+  restoreTree();ready=true;resize();schedule();updateBackdrop();
   $('lightText').textContent='点亮圣诞树';
  }catch{
   ready=false;$('lightText').textContent='重新加载圣诞树';toast('图画未能载入，请点下方按钮重试');
