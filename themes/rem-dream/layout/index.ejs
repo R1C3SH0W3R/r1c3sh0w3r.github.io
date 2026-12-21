@@ -106,6 +106,14 @@
         <small>SYSTEM CONFIG</small>
       </span>
     </button>
+    <%# Load the standalone card as a full document so its canvas and audio can start. %>
+    <a class="title-item" href="<%- url_for('/christmas/') %>" target="_self">
+      <%- partial('_partial/icon', { name: 'gift' }) %>
+      <span>
+        <strong>圣诞礼物</strong>
+        <small>CHRISTMAS GIFT</small>
+      </span>
+    </a>
   </nav>
 
   <div class="side-box calendar-widget" data-calendar data-post-dates="<%= calendarPostDates.join(',') %>">
