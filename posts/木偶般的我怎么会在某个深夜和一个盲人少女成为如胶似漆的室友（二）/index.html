@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="aaaaaa又是很久没有写这篇文章了">
+  <meta name="keywords" content="二进制逆向, 编译原理, Linux, 原神">
+  <meta name="author" content="昴君">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-site-verification" content="ZkzxbmnlOFWyyPQ5T8_mFFwb5BC-HUM4pwW-9-A6RiA">
+  <meta name="theme-color" content="#f3ead8">
+
+  <link rel="canonical" href="https://r1c3sh0w3r.github.io/posts/%E6%9C%A8%E5%81%B6%E8%88%AC%E7%9A%84%E6%88%91%E6%80%8E%E4%B9%88%E4%BC%9A%E5%9C%A8%E6%9F%90%E4%B8%AA%E6%B7%B1%E5%A4%9C%E5%92%8C%E4%B8%80%E4%B8%AA%E7%9B%B2%E4%BA%BA%E5%B0%91%E5%A5%B3%E6%88%90%E4%B8%BA%E5%A6%82%E8%83%B6%E4%BC%BC%E6%BC%86%E7%9A%84%E5%AE%A4%E5%8F%8B%EF%BC%88%E4%BA%8C%EF%BC%89/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://r1c3sh0w3r.github.io/sitemap.xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="绯野のblog">
+  <meta property="og:title" content="木偶般的我怎么会在某个深夜和一个盲人少女成为如胶似漆的室友（二） · 绯野のblog">
+  <meta property="og:description" content="aaaaaa又是很久没有写这篇文章了">
+  <meta property="og:url" content="https://r1c3sh0w3r.github.io/posts/%E6%9C%A8%E5%81%B6%E8%88%AC%E7%9A%84%E6%88%91%E6%80%8E%E4%B9%88%E4%BC%9A%E5%9C%A8%E6%9F%90%E4%B8%AA%E6%B7%B1%E5%A4%9C%E5%92%8C%E4%B8%80%E4%B8%AA%E7%9B%B2%E4%BA%BA%E5%B0%91%E5%A5%B3%E6%88%90%E4%B8%BA%E5%A6%82%E8%83%B6%E4%BC%BC%E6%BC%86%E7%9A%84%E5%AE%A4%E5%8F%8B%EF%BC%88%E4%BA%8C%EF%BC%89/">
+  <meta property="og:image" content="https://r1c3sh0w3r.github.io/assets/video/transition-poster.jpg">
+  
+    <meta property="article:published_time" content="2026-12-23T02:08:00.000Z">
+    <meta property="article:modified_time" content="2026-12-24T03:54:20.136Z">
+  
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="木偶般的我怎么会在某个深夜和一个盲人少女成为如胶似漆的室友（二） · 绯野のblog">
+  <meta name="twitter:description" content="aaaaaa又是很久没有写这篇文章了">
+  <meta name="twitter:image" content="https://r1c3sh0w3r.github.io/assets/video/transition-poster.jpg">
+
+  <title>木偶般的我怎么会在某个深夜和一个盲人少女成为如胶似漆的室友（二） · 绯野のblog</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://r1c3sh0w3r.github.io/#website","url":"https://r1c3sh0w3r.github.io/","name":"绯野のblog","description":"昴君的个人博客，记录技术、生活与思考。","inLanguage":"zh-CN","author":{"@type":"Person","name":"昴君"}},{"@type":"BlogPosting","@id":"https://r1c3sh0w3r.github.io/posts/%E6%9C%A8%E5%81%B6%E8%88%AC%E7%9A%84%E6%88%91%E6%80%8E%E4%B9%88%E4%BC%9A%E5%9C%A8%E6%9F%90%E4%B8%AA%E6%B7%B1%E5%A4%9C%E5%92%8C%E4%B8%80%E4%B8%AA%E7%9B%B2%E4%BA%BA%E5%B0%91%E5%A5%B3%E6%88%90%E4%B8%BA%E5%A6%82%E8%83%B6%E4%BC%BC%E6%BC%86%E7%9A%84%E5%AE%A4%E5%8F%8B%EF%BC%88%E4%BA%8C%EF%BC%89/#article","headline":"木偶般的我怎么会在某个深夜和一个盲人少女成为如胶似漆的室友（二）","description":"aaaaaa又是很久没有写这篇文章了","url":"https://r1c3sh0w3r.github.io/posts/%E6%9C%A8%E5%81%B6%E8%88%AC%E7%9A%84%E6%88%91%E6%80%8E%E4%B9%88%E4%BC%9A%E5%9C%A8%E6%9F%90%E4%B8%AA%E6%B7%B1%E5%A4%9C%E5%92%8C%E4%B8%80%E4%B8%AA%E7%9B%B2%E4%BA%BA%E5%B0%91%E5%A5%B3%E6%88%90%E4%B8%BA%E5%A6%82%E8%83%B6%E4%BC%BC%E6%BC%86%E7%9A%84%E5%AE%A4%E5%8F%8B%EF%BC%88%E4%BA%8C%EF%BC%89/","mainEntityOfPage":{"@type":"WebPage","@id":"https://r1c3sh0w3r.github.io/posts/%E6%9C%A8%E5%81%B6%E8%88%AC%E7%9A%84%E6%88%91%E6%80%8E%E4%B9%88%E4%BC%9A%E5%9C%A8%E6%9F%90%E4%B8%AA%E6%B7%B1%E5%A4%9C%E5%92%8C%E4%B8%80%E4%B8%AA%E7%9B%B2%E4%BA%BA%E5%B0%91%E5%A5%B3%E6%88%90%E4%B8%BA%E5%A6%82%E8%83%B6%E4%BC%BC%E6%BC%86%E7%9A%84%E5%AE%A4%E5%8F%8B%EF%BC%88%E4%BA%8C%EF%BC%89/"},"isPartOf":{"@id":"https://r1c3sh0w3r.github.io/#website"},"image":["https://r1c3sh0w3r.github.io/assets/video/transition-poster.jpg"],"datePublished":"2026-12-23T02:08:00.000Z","dateModified":"2026-12-24T03:54:20.136Z","inLanguage":"zh-CN","articleSection":"自创文","keywords":"二进制逆向, 编译原理, Linux, 原神","author":{"@type":"Person","name":"昴君"},"publisher":{"@type":"Person","name":"昴君"}}]}</script>
+  <link rel="stylesheet" href="/live2d/css/live2d.css">
+  <link rel="stylesheet" href="/css/style.css">
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="gal-app layout-post" data-view="inner">
+  <div id="gal-fx" class="gal-fx" aria-hidden="true">
+    <video id="gal-fx-video" muted loop playsinline preload="auto" poster="/assets/video/transition-poster.jpg">
+      <source src="/assets/video/transition.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div id="tsparticles" aria-hidden="true"></div>
+
+  <div class="gal-window" role="presentation">
+    <main id="top">
+      <article class="inner-screen is-page read-screen">
+  <header class="inner-ribbon">
+  <div class="inner-ribbon-title">
+    
+<span class="gal-icon gal-icon-book" aria-hidden="true">
+  
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.5h11.5v13H8.2A2.2 2.2 0 0 0 6 16.3z"/><path d="M6 5.5A2.2 2.2 0 0 1 8.2 3.5H20"/><path d="M8.2 18.5H20"/></svg>
+  
+</span>
+
+    <div>
+      <h1>木偶般的我怎么会在某个深夜和一个盲人少女成为如胶似漆的室友（二）</h1>
+      <p>READING</p>
+    </div>
+  </div>
+</header>
+
+  <a class="back-title" href="/" data-wipe>
+    
+<span class="gal-icon gal-icon-gear" aria-hidden="true">
+  
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4.5v2M12 17.5v2M4.5 12h2M17.5 12h2M6.4 6.4l1.5 1.5M16.1 16.1l1.5 1.5M17.6 6.4l-1.5 1.5M7.9 16.1l-1.5 1.5"/></svg>
+  
+</span>
+
+    回到标题界面
+  </a>
+
+
+
+  <div class="read-stage">
+    <header class="read-meta">
+      <span class="nameplate">昴君</span>
+      <div class="article-meta">
+        <time datetime="2026-12-23T02:08:00.000Z">2026 年 12 月 23 日</time>
+        
+          
+            <a class="article-category" href="/categories/%E8%87%AA%E5%88%9B%E6%96%87/" data-wipe>自创文</a>
+          
+        
+      </div>
+    </header>
+
+    <aside class="article-toc" data-article-toc aria-label="文章目录" hidden>
+      <button class="article-toc-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="article-toc-panel"
+              aria-label="打开文章目录">
+        <span class="article-toc-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>目录</span>
+      </button>
+      <nav class="article-toc-panel" id="article-toc-panel" aria-label="本文目录">
+        <div class="article-toc-header">
+          <strong>本文目录</strong>
+          <span data-article-toc-count></span>
+        </div>
+        <ol class="article-toc-list" data-article-toc-list></ol>
+      </nav>
+    </aside>
+
+    <div class="read-paper">
+      
+
+      
+
+      
+      <div class="article-content">
+        
+          <div class="article-block article-block-text article-legacy-content"><h2 id="五"><a href="#五" class="headerlink" title="五"></a>五</h2><p>九月份的早上也有点燥热。</p>
+<p>桑多涅迷迷糊糊睁开了眼，伸手摸了下床头柜的手机，一看时间：</p>
+<p>七点零八。</p>
+<p>距离她的闹钟响起来还有22分钟。</p>
+<p>桑多涅抓抓杂乱的头发，穿上拖鞋拿起空调遥控器按下开关动作一气呵成。随后便打个哈欠就走出了房间。</p>
+<p>早上的阳光还是不弱，从窗台射进屋子，显得屋子里面很亮堂。</p>
+<p>桑多涅去厨房简单做了碗面，泡了一杯咖啡，不急不慢地坐在餐桌品味完自己的厨艺后便背起包走出房门。</p>
+<p>可没走几步，桑多涅便蹬着脚冲回来，来到一楼卧室，一把将熟睡中的哥伦比娅从被窝里揪出来：</p>
+<p>“哥！伦！比！娅！你太不让我省心了！！！”</p>
+<p>路上，哥伦比娅揉揉惺忪的眼睛，打着哈欠：</p>
+<p>“桑多涅……你还真是一个勤劳的舍友呢。”</p>
+<p>“哈？”桑多涅诧异道，“明明是你要迟到了吧。”</p>
+<p>“可是，我今天上午好像没有课呢。”</p>
+<p>“你……你自己一个人在家还不知道会整出什么乱子呢。我等会还得去实验室有个会……额啊啊啊啊哥伦比娅你差点让我迟到了气死我啦！！！”</p>
+<p>两个人就这么打打闹闹地到了学校，桑多涅带着哥伦比亚到了文学院，确保她好好地坐下才走。</p>
+<p>“你等会不要乱跑，我忙完了就来找你。”</p>
+<p>哥伦比娅对着声音的方向点点头，桑多涅这才转头向计算机院狂奔过去。</p>
+<p>实验室里，大家都正襟危坐。</p>
+<p>“我说，队长要我们九点钟就到，现在都九点一十三了，她咋迟到了？”</p>
+<p>“不知道啊，万一队长在筹备啥大的给我们呢？”</p>
+<p>“什么大的？军饷吗？”</p>
+<p>“……”</p>
+<p>本来寂静无声的实验室一下子就沸腾起来，直到桑多涅气喘吁吁地冲进实验室，大家才收住了嘴。</p>
+<p>有一个愣头青除外。</p>
+<p>“队长，我们的军饷呢？”</p>
+<p>压抑的气氛一下子就被扑哧声打破了。</p>
+<p>”军饷，你上阵打仗了吗？“桑多涅的脸色阴沉下来，”没打什么比赛还在这里跟我要军饷？我不过是今天早上送了一个倒霉蛋到学校去，你们就这么闹腾，是不想要成绩了吗？“</p>
+<p>那人噤住了嘴。</p>
+<p>见大家都不再多嘴，桑多涅也只是骂骂咧咧地打开了电脑，放出了ppt：</p>
+<p>“在下下周，我们要开始新生赛了，”桑多涅顿了一下，“我说，在两个月之前就和你们说，要开始出题目了，进度如何了？”</p>
+<p>大家的眼神变得涣散。</p>
+<p>“喂！”桑多涅一掌拍在桌上，怒目圆睁，“你们不会没把我的话当一回事吧。”</p>
+<p>一片死寂中，一只手畏生生地举起来。</p>
+<p>“队长，当时你跟我们说出题的那一个月，我们有整整三场训练赛和一场大的线下赛，”小伙子的声音发颤，“后面你有什么比赛就让我们去打，整个暑假不是在打比赛就是在备赛……我们也没招啊……”</p>
+<p>“哈？难道是我的问题吗？”</p>
+<p>”不！不是！是我们自己不争气。队长我们这就出题。“</p>
+<p>看着眼下这些个没脾气没动力的队员，桑多涅气得太阳穴突突的。她揉了揉眉心，继续道：</p>
+<p>”你们，这周末要把所有题目都出好。没有出好的，都给我等着加班吧。“</p>
+<p>”oh不！！！“台下哀鸿遍野。</p>
+<h2 id="六"><a href="#六" class="headerlink" title="六"></a>六</h2><p>一天的时间就是那么快，桑多涅收拾电脑，走出了哀鸿遍野的实验室。</p>
+<p>还是往常一样，走下了老旧的计算机楼，走在学校里的大马路上，耳机里放着的是虚拟歌姬“一条鱼”的歌：</p>
+<p>“啊啊啊~高傲的雪鹄你可曾带走我的忧伤？”</p>
+<p>校门口人满为患，大概又是发生啥无聊的事情罢了。</p>
+<p>桑多涅本想绕过回家，可是人群中传出来的几段对话引起了她的注意。</p>
+<p>“喂，你个臭瞎子还是个聋子吗？老子说了采访老子要付钱听不懂人话吗昂？”</p>
+<p>“但是，这不就是普通的街头采访吗？”</p>
+<p>“老子是普通人？你知道老子是谁吗？”</p>
+<p>等等，有个很熟悉的声音。</p>
+<p>桑多涅踮起脚，看到了被围在中间的那副场景：</p>
+<p>哥伦比娅拿着录音笔，面对着一个长得五大三粗的胡子拉碴的男人，面相很凶，似乎不是很乐意，眼神里除了不耐烦，居然还有一丝挑衅和玩味。可怜的哥伦比娅看不到这人眼神的阴翳，还在执着地进行着她的采访。</p>
+<p>“先生不好意思，社会上的事情我不知道，”哥伦比娅一针见血，“但是我从你的言行中能听出来，你也没有什么涵养，大概也不是什么人物吧。”</p>
+<p>周围的人更燥了，那个男人一下子急了。</p>
+<p>“你个小野种，你真是在找死！”说罢，这个男人居然向着哥伦比娅挥来一拳。</p>
+<p>哥伦比娅感受到拳风，身体本能性地后缩了些许，但是那一拳“啪”的一声，似乎没有打到她的身上，而是砸到了什么别的地方。</p>
+<p>旁边突然传来一阵小声的嘀咕：</p>
+<p>“完了。”</p>
+<p>哥伦比娅不太淡定了，但是此刻身边突然传来她熟悉的声音：</p>
+<p>“你个混混想干什么？欺负弱小来证明自己的拳头很硬吗？”</p>
+<p>桑多涅说罢，一招卸力外加反剪把这个男人擒拿住压在地上。男人痛苦地吱哇大叫。</p>
+<p>“你！”男人狰狞地转过头，看到面无表情的桑多涅。</p>
+<p>桑多涅俯下身，仔细看着这个男人，冷冷地说道：</p>
+<p>“你这种垃圾，应该交给警察来好好处理。”随后，桑多涅便拨通了报警电话，警察也很快到达现场。</p>
+<p>这个男人像一条丧家犬被带走了。</p>
+<p>“原来，他们说的完了是这个意思啊。”哥伦比娅悄悄地舒了一口气，但是她还没庆幸多久，后背被轻轻地敲了一下。</p>
+<p>“大笨蛋，在这里找人打架吗？”</p>
+<p>哥伦比娅笑了。</p>
+<p>“我要是打架，桑多涅也会帮我打赢不是吗？”</p>
+<p>“哼！”桑多涅冷哼一声，牵起哥伦比娅的手离开了现场。</p>
+<h2 id="七"><a href="#七" class="headerlink" title="七"></a>七</h2><p>晚饭点了，由于经历了这么惊险的一遭，桑多涅也没有什么兴致去做饭。</p>
+<p>二人就坐在客厅中一人泡一碗泡面。</p>
+<p>“这个香菇炖鸡面味道似乎不错呢，桑多涅。”哪怕是街上随便就能买到的几块钱的泡面，哥伦比娅依旧吃的非常香。</p>
+<p>桑多涅等着自己的泡面泡好的时候，静静地看着哥伦比娅。</p>
+<p>“桑多涅，”哥伦比娅回过头，“你不吃你的面吗？”</p>
+<p>‘笨蛋，我先帮你泡的，我的面还没有好呢。“桑多涅傲娇地扭过头去。可哥伦比娅却神不知鬼不觉地凑到桑多涅的泡面附近，揭开盖子，用自己的叉子叉起面就往嘴里塞。</p>
+<p>”好烫！“哥伦比娅被烫得身体抖了一激灵，嘴中连哈热气。</p>
+<p>”笨蛋，面都没煮好你就吃不怕拉肚子啊。“桑多涅拉开一脸狼狈地哥伦比娅，接过她手中的叉子尝了一口面，”呸呸呸，这么硬你还吃？“</p>
+<p>”可是，这已经很软了啊，难道说桑多涅喜欢吃那种软烂无比的面吗？“</p>
+<p>桑多涅没有回复她的问题，反而陷入了一阵沉默。</p>
+<p>哥伦比娅察觉到这细微的不对劲。</p>
+<p>”怎么了桑多涅？难道说还是对不得上桑多涅的口味吗？“</p>
+<p>桑多涅叹了一口长气。</p>
+<p>”哥伦比娅，你到底什么时候能让我省点心？“</p>
+<p>哥伦比娅歪歪头。</p>
+<p>“难道说桑多涅其实一直都很关注我吗？”</p>
+<p>被哥伦比娅一语中的的桑多涅瞬间红透了脸：“笨！笨蛋！！！我才没有关注你呢！你自生自灭想怎么做想干什么都随你好了，我才不在意呢！”</p>
+<p>哥伦比娅却没有被桑多涅的恶劣言辞吓到，反而嘴角抹起一丝笑意。</p>
+<p>她渐渐凑近桑多涅面前，桑多涅见状连连后退。</p>
+<p>“你……干嘛？”</p>
+<p>哥伦比娅还在向着桑多涅凑去，桑多涅还在退，一不留神被沙发摔了一下，瘫倒在沙发上。哥伦比娅看不见面前有一个沙发，也被绊了一跤，摔在了桑多涅的身上。</p>
+<p>直到此刻，桑多涅感受着身上这份柔软，感受着这突如其来的香气，还有胸口位置哥伦比娅的喘气声。</p>
+<p>她的心跳控制不住地狂跳。</p>
+<p>她看着哥伦比娅一动不动地趴在自己的身上，推了推她：</p>
+<p>“喂！起来啊！”</p>
+<p>哥伦比娅一动不动。</p>
+<p>桑多涅有些慌了。她记得哥伦比娅好像身体一直都不是很好，不会是……</p>
+<p>“喂！哥伦比娅！起来啊！喂！你不要吓我啊！”</p>
+<p>“嘘！”哥伦比娅做了个噤声的动作，“我在听一些东西。”</p>
+<p>看到哥伦比娅似乎没有什么事，桑多涅这才完全瘫软在沙发上。</p>
+<p>”你听什么啊？“</p>
+<p>”我在听桑多涅的心跳呢，“哥伦比娅小声说道，”我在想我们的心跳会不会共鸣。“</p>
+<p>先前的那份羞赧一下子又涌上来，桑多涅想推开，可是身体却诚实甚至是贪婪地保持不动。</p>
+<p>哥伦比娅的耳朵贴着桑多涅的胸口，听着里面的怦怦声，像是在听什么悄悄话。</p>
+<p>”喂我说，这位哥伦比娅博士，你听出来什么名堂了吗？“桑多涅努力保持平日里那种冷酷地风格问哥伦比娅。</p>
+<p>”很有活力的心脏呢！“哥伦比娅柔声说道，”和他的主人一样。“</p>
+<p>”又说这种奇奇怪怪的话，“桑多涅的傲娇属性驱使她这么说，可转头就小声嘀咕，”哪样嘛……“</p>
+<p>”嗯哼？“</p>
+<p>”没……没什么！“桑多涅的声音骤然拔高，似乎要掩盖内心的悸动，”你倒是，咋一直朝我这边走啊。“</p>
+<p>哥伦比娅坐起身。</p>
+<p>”嗯……我该说是因为哥伦比亚身上的沐浴露味道很好闻吗？“</p>
+<p>”不要随便找个理由搪塞我！！！“桑多涅的脸上简直要蒸出热气了。</p>
+<p>哥伦比娅笑了笑。</p>
+<p>”我觉得，桑多涅真的是很可靠的舍友呢……似乎用可靠这个词来形容有点不太确切呢……程度是不太够吗？“</p>
+<p>”说什么呢。“桑多涅也坐起来，还没来得及抚平衣服的褶皱，哥伦比娅又一次靠了过来。</p>
+<p>她抱紧了她。</p>
+<p>”你又在做什么？“</p>
+<p>哥伦比娅接着说着。</p>
+<p>”桑多涅，其实我今天真的……特别开心，不管是你出门的时候总是记着我，安全地送我到教室；还是今天你给我出头，保护我的时候；还是你在泡面时，我吃了你的面的时候你也是先担心我会不会拉肚子……“</p>
+<p>”哼！这些小事你都记挂，真是缺爱了吗？“桑多涅还在嘴硬，可此时哥伦比娅的臂弯又增添了一些力气。</p>
+<p>”或许是吧，“哥伦比娅的脸深深地埋在桑多涅的胸中，”可能你会觉得无所谓，可是我真的很感动，安心也有一些，还有一些开心、感动、想哭……我的脑子现在真的很乱，我好像有些错乱了……但是这些心情却是这么真实，让我的内心也这么躁动……真的很谢谢你，桑多涅。“</p>
+<p>看着眼前动情的哥伦比娅，桑多涅一时也是不知所措，只能任由这个少女倾泻自己的感激之情，任由她在她身上撒娇。</p>
+<p>不知怎得，桑多涅噗嗤一声笑出声。</p>
+<p>”我说，你这副模样还真是好笑呢。”</p>
+<p>哥伦比娅也从桑多涅的身上抽离开来，眼角还有丝未干的泪痕。</p>
+<p>“接下来的生活也多多指教呢。”哥伦比娅伸出自己的玉手，桑多涅犹豫了一下，缓缓伸出了自己的手，握紧了那只小手。</p>
+<p>“你下次，也自己注意一下，”桑多涅擤擤鼻子，望向一边，“至少，面也要熟了再吃。”</p>
+<p>哥伦比娅点点头，桑多涅这才无奈一笑，揭开那碗凉透的软烂的泡面吃了起来。</p>
+<p>可是她还是没注意到哥伦比娅那微微泛红的耳尖。</p>
+</div>
+        
+
+        
+      </div>
+
+      
+    </div>
+
+    
+      <nav class="article-navigation" aria-label="相邻文章">
+        
+        <a href="/posts/2026%E9%B9%8F%E7%A8%8B%E6%9D%AF%E5%88%9D%E8%B5%9B%E6%88%91%E6%96%B9wp%EF%BC%9AMisc%EF%BC%88%E4%B8%8B%E7%AF%87%EF%BC%89/" data-wipe>下一篇：2026鹏程杯初赛我方wp：Misc（下篇）</a>
+      </nav>
+    
+
+    
+    
+      <section class="comments-card" aria-labelledby="comments-title">
+        <div class="comments-heading">
+          <h2 id="comments-title">留言</h2>
+          <p>欢迎留下想法。留言将由 GitHub Discussions 保存。</p>
+        </div>
+        <div class="giscus"></div>
+        <script src="https://giscus.app/client.js"
+                data-repo="R1C3SH0W3R/r1c3sh0w3r.github.io"
+                data-repo-id="R_kgDOToLU1A"
+                data-category="留言"
+                data-category-id="DIC_kwDOToLU1M4DCT3K"
+                data-mapping="pathname"
+                data-strict="1"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="top"
+                data-theme="preferred_color_scheme"
+                data-lang="zh-CN"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+      </section>
+    
+  </div>
+</article>
+
+    </main>
+  </div>
+
+  <div id="gal-preview" class="continue-preview" hidden></div>
+
+  <div id="gal-trans" class="gal-trans" hidden aria-hidden="true"></div>
+
+  <aside class="music-dock" data-music-dock>
+    <div class="music-panel">
+      <ul class="music-list">
+        <li><button type="button" data-track="0">南山南</button></li>
+        <li><button type="button" data-track="1">沙龙</button></li>
+        <li><button type="button" data-track="2">赤青</button></li>
+        <li><button type="button" data-track="3">郭源潮</button></li>
+      </ul>
+      <div class="music-controls">
+        <button type="button" data-music-prev aria-label="上一首">⏮</button>
+        <button type="button" data-music-play aria-label="播放">▶</button>
+        <button type="button" data-music-next aria-label="下一首">⏭</button>
+      </div>
+    </div>
+    <button class="music-toggle" type="button" data-music-toggle aria-label="打开播放器" aria-expanded="false">♪</button>
+    <audio id="gal-audio" preload="auto"></audio>
+    <script type="application/json" id="music-tracks">
+      [
+        {"title":"南山南","src":"/assets/music/%E5%8D%97%E5%B1%B1%E5%8D%97.mp3"},
+        {"title":"沙龙","src":"/assets/music/%E6%B2%99%E9%BE%99.mp3"},
+        {"title":"赤青","src":"/assets/music/%E8%B5%A4%E9%9D%92.m4a"},
+        {"title":"郭源潮","src":"/assets/music/%E9%83%AD%E6%BA%90%E6%BD%AE.m4a"}
+      ]
+    </script>
+  </aside>
+
+  <aside class="visitor-counter" data-visitor-counter aria-label="本站累计访问次数">
+    <span class="visitor-counter-label">累计访问</span>
+    <strong id="busuanzi_site_pv" data-visitor-value aria-live="polite">加载中</strong>
+    <span class="visitor-counter-unit">次</span>
+  </aside>
+
+  <div id="rembox">
+    <div id="landlord">
+      <div class="message" style="opacity:0"></div>
+      <canvas id="live2d" width="500" height="560" class="live2d"></canvas>
+      <input name="live_talk" id="live_talk" value="1" type="hidden">
+    </div>
+    <div id="open_live2d"></div>
+  </div>
+
+  <script src="/live2d/js/jquery.min.js"></script>
+  <script src="/live2d/js/live2d.js"></script>
+  <script src="/live2d/js/message.js"></script>
+  <script src="/assets/vendor/tsparticles/tsparticles.engine.min.js"></script>
+  <script src="/assets/vendor/tsparticles/tsparticles.bundle.min.js"></script>
+  <script src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
+  <script src="/js/effects.js?v=20261002b"></script>
+  <script src="/js/galgame.js?v=20261002b"></script>
+</body>
+</html>
